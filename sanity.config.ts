@@ -19,6 +19,11 @@ export default defineConfig({
   dataset,
   // Add and edit the content schema in the './sanity/schemaTypes' folder
   schema,
+  document: {
+    // Clinic Settings sirf ek hi honi chahiye, is liye "New" menu se hata di
+    newDocumentOptions: (prev) =>
+      prev.filter((item) => item.templateId !== 'siteSettings'),
+  },
   plugins: [
     structureTool({structure}),
     // Vision is for querying with GROQ from inside the Studio
