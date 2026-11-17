@@ -9,6 +9,7 @@ import {
   SERVICES_QUERY,
   SETTINGS_QUERY,
 } from "@/sanity/lib/queries";
+import BookingForm from "@/app/components/BookingForm";
 
 type Settings = {
   clinicName?: string;
@@ -200,6 +201,10 @@ export default async function Home() {
                 WhatsApp
               </a>
             )}
+          </div>
+
+          <div className="mt-10 max-w-xl">
+            <BookingForm treatments={services.map((service) => service.title)} />
           </div>
         </div>
       </section>
