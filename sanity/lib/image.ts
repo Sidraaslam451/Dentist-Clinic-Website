@@ -1,10 +1,7 @@
-import { createImageUrlBuilder, type SanityImageSource } from '@sanity/image-url'
+import imageUrlBuilder from "@sanity/image-url";
+import { dataset, projectId } from "../env";
 
-import { dataset, projectId } from '../env'
+const builder = imageUrlBuilder({ projectId, dataset });
 
-// https://www.sanity.io/docs/image-url
-const builder = createImageUrlBuilder({ projectId, dataset })
-
-export const urlFor = (source: SanityImageSource) => {
-  return builder.image(source)
-}
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const urlFor = (source: any) => builder.image(source);
