@@ -56,9 +56,9 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
 
   return (
-    <main className="min-h-screen bg-paper text-ink">
+    <main className="min-h-screen bg-paper text-fg">
       <div className="mx-auto max-w-3xl px-6 py-12">
-        <Link href="/#treatments" className="text-brand">
+        <Link href="/#treatments" className="text-accent">
           ← All treatments
         </Link>
 

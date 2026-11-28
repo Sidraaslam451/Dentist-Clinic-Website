@@ -1,37 +1,52 @@
 @import "tailwindcss";
 
+/* Light mode ke rang */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: color-mix(in srgb, #1f5fa8 4%, white);
+  --surface: #ffffff;
+  --fg: #1f5fa8;
+  --muted: color-mix(in srgb, #1f5fa8 85%, white);
+  --line: color-mix(in srgb, #1f5fa8 18%, white);
+  --brand-soft: color-mix(in srgb, #1f5fa8 8%, white);
+  --accent: #1f5fa8;
+}
+
+/* Dark mode ke rang (default) */
+.dark {
+  color-scheme: dark;
+  --paper: color-mix(in srgb, #1f5fa8 14%, black);
+  --surface: color-mix(in srgb, #1f5fa8 24%, black);
+  --fg: #ffffff;
+  --muted: color-mix(in srgb, white 72%, #1f5fa8);
+  --line: color-mix(in srgb, #1f5fa8 40%, black);
+  --brand-soft: color-mix(in srgb, #1f5fa8 30%, black);
+  --accent: color-mix(in srgb, #1f5fa8 55%, white);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Ye do rang dono modes mein ek jaise rehte hain */
+@theme {
+  --color-brand: #1f5fa8;
+  --color-ink: color-mix(in srgb, #1f5fa8 35%, black);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--fg);
   font-family: Arial, Helvetica, sans-serif;
 }
-@theme {
-  --color-brand: #1F5FA8;
-  --color-brand-soft: #E4EFFA;
-  --color-ink: #12263A;
-  --color-muted: #4A5D70;
-  --color-line: #D6E2EE;
-  --color-paper: #F4F8FC;
-}
+
 html {
   scroll-behavior: smooth;
 }

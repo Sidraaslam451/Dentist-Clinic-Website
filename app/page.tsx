@@ -16,6 +16,7 @@ import Reveal from "@/app/components/Reveal";
 import type { Metadata } from "next";
 import JsonLd from "@/app/components/JsonLd";
 import { SITE_URL } from "@/app/lib/site";
+import ThemeToggle from "@/app/components/ThemeToggle";
 
 type SanityImage = { asset?: { _ref: string } };
 
@@ -120,8 +121,8 @@ export default async function Home() {
     ? urlFor(doctor.photo).width(900).height(1125).url()
     : null;
   return (
-    <div className="min-h-screen bg-paper pb-20 text-ink md:pb-0">
-            <JsonLd
+    <div className="min-h-screen bg-paper pb-20 text-fg md:pb-0">
+      <JsonLd
         name={name}
         siteUrl={SITE_URL}
         practiceName={settings?.practiceName}
@@ -131,9 +132,9 @@ export default async function Home() {
         instagram={settings?.instagram}
       />
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
-          <a href="#top" className="text-lg font-semibold text-brand">
+          <a href="#top" className="text-lg font-semibold text-accent">
             {name}
           </a>
           <nav className="hidden gap-8 text-sm md:flex">
@@ -141,12 +142,15 @@ export default async function Home() {
             <a href="#treatments">Treatments</a>
             <a href="#contact">Contact</a>
           </nav>
-          <a
-            href="#contact"
-            className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-          >
-            Book appointment
-          </a>
+                   <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <a
+              href="#contact"
+              className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            >
+              Book appointment
+            </a>
+          </div>
         </div>
       </header>
 
@@ -197,14 +201,14 @@ export default async function Home() {
             >
               <a
                 href="#contact"
-                className="rounded-full bg-white px-7 py-4 font-semibold text-brand transition hover:opacity-90"
+                className="rounded-full bg-surface px-7 py-4 font-semibold text-accent transition hover:opacity-90"
               >
                 Book appointment
               </a>
               {settings?.phone && (
                 <a
                   href={`tel:${settings.phone}`}
-                  className="rounded-full border-2 border-white px-7 py-3.5 font-semibold transition hover:bg-white/10"
+                  className="rounded-full border-2 border-white px-7 py-3.5 font-semibold transition hover:bg-surface/10"
                 >
                   Call now
                 </a>
@@ -227,7 +231,7 @@ export default async function Home() {
               />
             )}
           </Reveal>
-                    <Reveal delay={120}>
+          <Reveal delay={120}>
             <h2 className="text-3xl font-semibold md:text-4xl">Meet {name}</h2>
             <p className="mt-3 text-muted">
               {[
@@ -259,7 +263,7 @@ export default async function Home() {
       </section>
 
       {/* Treatments */}
-      <section id="treatments" className="bg-white px-6 py-20">
+      <section id="treatments" className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-5xl">
           <Reveal>
             <h2 className="text-3xl font-semibold md:text-4xl">Treatments</h2>
@@ -290,7 +294,7 @@ export default async function Home() {
                     <p className="mt-2 text-muted">
                       {service.shortDescription}
                     </p>
-                    <span className="mt-4 inline-block font-semibold text-brand">
+                    <span className="mt-4 inline-block font-semibold text-accent">
                       Learn more →
                     </span>
                   </div>
@@ -312,8 +316,8 @@ export default async function Home() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {steps.map((step, index) => (
               <Reveal key={step.title} delay={index * 100}>
-                <div className="h-full rounded-2xl border border-line bg-white p-7">
-                  <span className="text-sm font-semibold text-brand">
+                <div className="h-full rounded-2xl border border-line bg-surface p-7">
+                  <span className="text-sm font-semibold text-accent">
                     0{index + 1}
                   </span>
                   <h3 className="mt-2 text-xl font-semibold">{step.title}</h3>
@@ -327,7 +331,7 @@ export default async function Home() {
 
       {/* Before / after */}
       {gallery.length > 0 && (
-        <section id="gallery" className="bg-white px-6 py-20">
+        <section id="gallery" className="bg-surface px-6 py-20">
           <div className="mx-auto max-w-5xl">
             <Reveal>
               <h2 className="text-3xl font-semibold md:text-4xl">
@@ -398,7 +402,7 @@ export default async function Home() {
               {team.map((member) => (
                 <li
                   key={member._id}
-                  className="rounded-full border border-line bg-white px-5 py-2 text-sm"
+                  className="rounded-full border border-line bg-surface px-5 py-2 text-sm"
                 >
                   {member.name}
                   {member.degrees && (
@@ -412,7 +416,7 @@ export default async function Home() {
       )}
 
       {/* FAQ */}
-      <section className="bg-white px-6 py-20">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-3xl">
           <Reveal>
             <h2 className="text-3xl font-semibold md:text-4xl">
@@ -436,7 +440,7 @@ export default async function Home() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="bg-brand px-6 py-20 text-white">
+      <section id="contact" className="bg-ink px-6 py-20 text-white">
         <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2">
           <div>
             <h2 className="text-3xl font-semibold md:text-4xl">
@@ -457,7 +461,7 @@ export default async function Home() {
               {settings?.phone && (
                 <a
                   href={`tel:${settings.phone}`}
-                  className="rounded-full bg-white px-6 py-3 font-semibold text-brand"
+                  className="rounded-full bg-surface px-6 py-3 font-semibold text-accent"
                 >
                   Call {settings.phone}
                 </a>

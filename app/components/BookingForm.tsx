@@ -29,12 +29,12 @@ export default function BookingForm({ treatments }: { treatments: string[] }) {
   }
 
   const inputClass =
-    "h-12 w-full rounded-lg border border-muted/50 bg-white px-3 text-base text-ink";
+    "h-12 w-full rounded-lg border border-muted/50 bg-surface px-3 text-base text-fg";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 rounded-2xl bg-white p-6 text-ink md:p-8"
+      className="flex flex-col gap-4 rounded-2xl bg-surface p-6 text-fg md:p-8"
     >
       <h3 className="text-2xl font-semibold">Request an appointment</h3>
 
@@ -71,7 +71,7 @@ export default function BookingForm({ treatments }: { treatments: string[] }) {
           name="message"
           rows={3}
           maxLength={500}
-          className="w-full rounded-lg border border-muted/50 p-3 text-base"
+          className="w-full rounded-lg border border-muted/50 bg-surface p-3 text-base text-fg"
         />
       </label>
 

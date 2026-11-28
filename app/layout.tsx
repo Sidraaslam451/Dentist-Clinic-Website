@@ -27,12 +27,29 @@ export const metadata: Metadata = {
     siteName: "Dr. Bilal Siddiqui",
   },
 };
+
+const themeScript = `
+(function () {
+  try {
+    if (localStorage.getItem("theme") !== "light") {
+      document.documentElement.classList.add("dark");
+    }
+  } catch (e) {
+    document.documentElement.classList.add("dark");
+  }
+})();
+`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
