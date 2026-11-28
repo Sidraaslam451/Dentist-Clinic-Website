@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "[Clinic name] | Dentist in [Area], Karachi",
-    template: "%s | [Clinic name]",
+    default: "Dr. Bilal Siddiqui | Dentist in North Nazimabad, Karachi",
+    template: "%s | Dr. Bilal Siddiqui",
   },
   description:
-    "Modern dental care in [Area], Karachi. Book your appointment online.",
+    "Dr. Bilal Siddiqui (BDS, RDS). Dental checkups, scaling and polishing, whitening, fillings and extractions in North Nazimabad, Karachi.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

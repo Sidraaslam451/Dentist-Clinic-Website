@@ -33,21 +33,18 @@ export const serviceType = defineType({
       fields: [defineField({name: 'alt', title: 'Alt text', type: 'string'})],
     }),
     defineField({
+      name: 'video',
+      title: 'Short video (optional, under 8 MB)',
+      type: 'file',
+      options: {accept: 'video/mp4'},
+    }),
+    defineField({
       name: 'body',
       title: 'Full details',
       type: 'array',
       of: [{type: 'block'}],
     }),
-    defineField({
-      name: 'priceFrom',
-      title: 'Starting price (PKR)',
-      type: 'number',
-    }),
-    defineField({
-      name: 'order',
-      title: 'Display order',
-      type: 'number',
-    }),
+    defineField({name: 'order', title: 'Display order', type: 'number'}),
     defineField({
       name: 'seoTitle',
       title: 'SEO title',

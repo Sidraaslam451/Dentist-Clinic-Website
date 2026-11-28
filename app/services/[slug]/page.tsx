@@ -14,7 +14,7 @@ type ServiceDetail = {
   shortDescription?: string;
   body?: PortableTextBlock[];
   image?: { asset?: { _ref: string } };
-  priceFrom?: number;
+  videoUrl?: string;
   seoTitle?: string;
   seoDescription?: string;
 } | null;
@@ -57,7 +57,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <main className="min-h-screen bg-paper text-ink">
       <div className="mx-auto max-w-3xl px-6 py-12">
-        <Link href="/#services" className="text-brand">
+        <Link href="/#treatments" className="text-brand">
           ← All treatments
         </Link>
 
@@ -69,12 +69,6 @@ export default async function ServicePage({ params }: Props) {
           <p className="mt-4 text-xl text-muted">{service.shortDescription}</p>
         )}
 
-        {service.priceFrom && (
-          <p className="mt-4 font-semibold text-brand">
-            Starting from Rs. {service.priceFrom.toLocaleString()}
-          </p>
-        )}
-
         {service.image && (
           <Image
             src={urlFor(service.image).width(1200).height(700).url()}
@@ -82,6 +76,16 @@ export default async function ServicePage({ params }: Props) {
             width={1200}
             height={700}
             className="mt-8 rounded-2xl"
+          />
+        )}
+
+        {service.videoUrl && (
+          <video
+            src={service.videoUrl}
+            controls
+            playsInline
+            preload="metadata"
+            className="mt-8 w-full rounded-2xl"
           />
         )}
 

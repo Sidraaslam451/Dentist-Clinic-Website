@@ -6,6 +6,13 @@ export const doctorType = defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'isMain',
+      title: 'This is the website owner',
+      type: 'boolean',
+      description: 'Sirf Dr. Bilal Siddiqui ke liye tick karein, baaqi sab ke liye nahi',
+      initialValue: false,
+    }),
+    defineField({
       name: 'name',
       title: 'Full name',
       type: 'string',
@@ -16,7 +23,6 @@ export const doctorType = defineType({
       title: 'URL (slug)',
       type: 'slug',
       options: {source: 'name'},
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'photo',
@@ -27,7 +33,7 @@ export const doctorType = defineType({
     }),
     defineField({
       name: 'degrees',
-      title: 'Degrees (e.g. BDS, FCPS)',
+      title: 'Degrees (e.g. BDS, RDS)',
       type: 'string',
     }),
     defineField({
@@ -36,15 +42,10 @@ export const doctorType = defineType({
       type: 'string',
     }),
     defineField({
-      name: 'experienceYears',
-      title: 'Years of experience',
-      type: 'number',
-    }),
-    defineField({
-      name: 'specialities',
-      title: 'Specialities',
-      type: 'array',
-      of: [{type: 'string'}],
+      name: 'experienceNote',
+      title: 'Experience line',
+      type: 'string',
+      description: 'Example: 1 year of clinical practice',
     }),
     defineField({
       name: 'bio',
