@@ -156,10 +156,10 @@ export default async function Home() {
 
       {/* Hero */}
       <section id="top" className="relative overflow-hidden bg-ink text-white">
-        <div className="relative mx-auto grid min-h-[85vh] max-w-5xl items-end md:grid-cols-2 md:items-center md:gap-12">
+        <div className="relative mx-auto grid min-h-[85vh] max-w-5xl items-end md:min-h-0 md:grid-cols-2 md:items-center md:gap-12">
           {/* Video: phone par poori screen, computer par vertical frame */}
           <div
-            className="absolute inset-0 bg-cover bg-center md:static md:order-2 md:my-12 md:aspect-9/16 md:h-[78vh] md:justify-self-center md:overflow-hidden md:rounded-3xl"
+            className="absolute inset-0 bg-cover bg-center md:static md:order-2 md:my-12 md:aspect-[9/16] md:w-72 md:max-w-full md:justify-self-center md:overflow-hidden md:rounded-3xl"
             style={{ backgroundImage: "url(/hero/hero-poster.jpg)" }}
           >
             <video
