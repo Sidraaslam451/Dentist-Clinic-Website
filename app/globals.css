@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-/* Light mode ke rang */
+/* Light mode */
 :root {
   --paper: color-mix(in srgb, #1f5fa8 4%, white);
   --surface: #ffffff;
-  --fg: #1f5fa8;
-  --muted: color-mix(in srgb, #1f5fa8 85%, white);
+  --fg: color-mix(in srgb, #1f5fa8 30%, black);
+  --muted: color-mix(in srgb, var(--fg) 72%, white);
   --line: color-mix(in srgb, #1f5fa8 18%, white);
   --brand-soft: color-mix(in srgb, #1f5fa8 8%, white);
   --accent: #1f5fa8;
 }
 
-/* Dark mode ke rang (default) */
+/* Dark mode */
 .dark {
   color-scheme: dark;
-  --paper: color-mix(in srgb, #1f5fa8 14%, black);
-  --surface: color-mix(in srgb, #1f5fa8 24%, black);
+  --paper: color-mix(in srgb, #1f5fa8 24%, black);
+  --surface: color-mix(in srgb, #1f5fa8 36%, black);
   --fg: #ffffff;
-  --muted: color-mix(in srgb, white 72%, #1f5fa8);
-  --line: color-mix(in srgb, #1f5fa8 40%, black);
-  --brand-soft: color-mix(in srgb, #1f5fa8 30%, black);
-  --accent: color-mix(in srgb, #1f5fa8 55%, white);
+  --muted: color-mix(in srgb, white 80%, #1f5fa8);
+  --line: color-mix(in srgb, #1f5fa8 50%, black);
+  --brand-soft: color-mix(in srgb, #1f5fa8 40%, black);
+  --accent: color-mix(in srgb, #1f5fa8 50%, white);
 }
 
 @theme inline {
@@ -35,16 +35,30 @@
   --color-accent: var(--accent);
 }
 
-/* Ye do rang dono modes mein ek jaise rehte hain */
+/* Dono modes mein ek jaise rehte hain */
 @theme {
   --color-brand: #1f5fa8;
-  --color-ink: color-mix(in srgb, #1f5fa8 35%, black);
+  --color-ink: color-mix(in srgb, #1f5fa8 30%, black);
 }
 
 body {
   background: var(--paper);
   color: var(--fg);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Theme toggle ke icon: dark mein sooraj, light mein chaand */
+.theme-icon-sun {
+  display: none;
+}
+.theme-icon-moon {
+  display: block;
+}
+.dark .theme-icon-sun {
+  display: block;
+}
+.dark .theme-icon-moon {
+  display: none;
 }
 
 html {

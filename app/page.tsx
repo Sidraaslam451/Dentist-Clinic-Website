@@ -142,7 +142,7 @@ export default async function Home() {
             <a href="#treatments">Treatments</a>
             <a href="#contact">Contact</a>
           </nav>
-                   <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <ThemeToggle />
             <a
               href="#contact"
@@ -201,7 +201,7 @@ export default async function Home() {
             >
               <a
                 href="#contact"
-                className="rounded-full bg-surface px-7 py-4 font-semibold text-accent transition hover:opacity-90"
+                className="rounded-full bg-white px-7 py-4 font-semibold text-brand transition hover:opacity-90"
               >
                 Book appointment
               </a>
@@ -461,7 +461,7 @@ export default async function Home() {
               {settings?.phone && (
                 <a
                   href={`tel:${settings.phone}`}
-                  className="rounded-full bg-surface px-6 py-3 font-semibold text-accent"
+                  className="rounded-full bg-white px-6 py-3 font-semibold text-brand"
                 >
                   Call {settings.phone}
                 </a>
