@@ -13,6 +13,9 @@ import {
 import BookingForm from "@/app/components/BookingForm";
 import MobileBar from "@/app/components/MobileBar";
 import Reveal from "@/app/components/Reveal";
+import type { Metadata } from "next";
+import JsonLd from "@/app/components/JsonLd";
+import { SITE_URL } from "@/app/lib/site";
 
 type SanityImage = { asset?: { _ref: string } };
 
@@ -57,6 +60,10 @@ type GalleryItem = {
 };
 
 const options = { next: { revalidate: 60 } };
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const DOCTOR_NAME = "Dr. Bilal Siddiqui";
 
@@ -114,6 +121,15 @@ export default async function Home() {
     : null;
   return (
     <div className="min-h-screen bg-paper pb-20 text-ink md:pb-0">
+            <JsonLd
+        name={name}
+        siteUrl={SITE_URL}
+        practiceName={settings?.practiceName}
+        address={settings?.address}
+        whatsapp={settings?.whatsapp}
+        mapLink={settings?.mapLink}
+        instagram={settings?.instagram}
+      />
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">

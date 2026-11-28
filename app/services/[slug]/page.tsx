@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: service.seoTitle ?? service.title,
     description: service.seoDescription ?? service.shortDescription,
+    alternates: { canonical: `/services/${slug}` },
   };
 }
 
