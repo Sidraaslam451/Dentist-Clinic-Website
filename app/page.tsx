@@ -512,6 +512,11 @@ export default async function Home() {
 
       <footer className="px-6 py-8 text-center text-sm text-muted">
         <p>© {name}</p>
+        <p className="mt-1">
+          <Link href="/privacy" className="underline">
+            Privacy policy
+          </Link>
+        </p>
         {settings?.instagram && (
           <a href={settings.instagram} className="mt-1 inline-block underline">
             Instagram
