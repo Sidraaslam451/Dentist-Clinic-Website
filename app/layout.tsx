@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import { SITE_URL } from "@/app/lib/site";
+import ClickTracker from "@/app/components/ClickTracker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,6 +14,9 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,6 +31,9 @@ export const metadata: Metadata = {
     locale: "en_PK",
     siteName: "Dr. Bilal Siddiqui",
   },
+  ...(gscVerification
+    ? { verification: { google: gscVerification } }
+    : {}),
 };
 
 const themeScript = `
@@ -50,7 +58,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {gaId && <ClickTracker />}
+      </body>
     </html>
   );
 }

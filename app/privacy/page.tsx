@@ -19,7 +19,7 @@ export default async function PrivacyPage() {
   const settings = await client.fetch<Settings>(
     SETTINGS_QUERY,
     {},
-    { next: { revalidate: 3600 } }
+    { next: { revalidate: 3600 } },
   );
 
   return (
@@ -36,9 +36,7 @@ export default async function PrivacyPage() {
 
         <div className="mt-8 space-y-8 leading-relaxed text-muted">
           <section>
-            <h2 className="text-xl font-semibold text-fg">
-              What I collect
-            </h2>
+            <h2 className="text-xl font-semibold text-fg">What I collect</h2>
             <p className="mt-2">
               When you send an appointment request, I receive the details you
               type into the form: your name, phone or WhatsApp number, the
@@ -48,14 +46,11 @@ export default async function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-fg">
-              How it is used
-            </h2>
+            <h2 className="text-xl font-semibold text-fg">How it is used</h2>
             <p className="mt-2">
-              Your details are used only to contact you about your
-              appointment. They are sent to me by email. This website does not
-              keep them in a database, and they are not sold or shared for
-              marketing.
+              Your details are used only to contact you about your appointment.
+              They are sent to me by email. This website does not keep them in a
+              database, and they are not sold or shared for marketing.
             </p>
           </section>
 
@@ -64,9 +59,7 @@ export default async function PrivacyPage() {
               Services this website uses
             </h2>
             <ul className="mt-2 list-disc space-y-2 pl-5">
-              <li>
-                An email service (Resend) delivers your request to me.
-              </li>
+              <li>An email service (Resend) delivers your request to me.</li>
               <li>
                 A security check (Cloudflare Turnstile) on the form tells real
                 visitors from automated bots. It may process technical
@@ -75,6 +68,12 @@ export default async function PrivacyPage() {
               <li>
                 A Google Maps map on the page loads from Google and is subject
                 to Google&apos;s own privacy policy.
+              </li>
+              <li>
+                Visitor statistics (Google Analytics) count visits, the pages
+                people open and the kind of device used, so I can see how the
+                website is working. This does not include the details you type
+                into the appointment form.
               </li>
               <li>
                 Your browser remembers your light or dark mode choice on your
@@ -88,8 +87,8 @@ export default async function PrivacyPage() {
               Calls and WhatsApp
             </h2>
             <p className="mt-2">
-              If you contact me by phone or WhatsApp, those services handle
-              your information under their own policies.
+              If you contact me by phone or WhatsApp, those services handle your
+              information under their own policies.
             </p>
           </section>
 
@@ -98,16 +97,13 @@ export default async function PrivacyPage() {
               Please keep medical details out of the form
             </h2>
             <p className="mt-2">
-              The form is only for booking. Please do not write detailed
-              medical information in it. We can talk about your health in
-              person.
+              The form is only for booking. Please do not write detailed medical
+              information in it. We can talk about your health in person.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-fg">
-              Your choices
-            </h2>
+            <h2 className="text-xl font-semibold text-fg">Your choices</h2>
             <p className="mt-2">
               Your request stays in my email inbox. If you would like it
               deleted, or have any question about it, please contact me
@@ -119,8 +115,8 @@ export default async function PrivacyPage() {
           <section>
             <h2 className="text-xl font-semibold text-fg">Changes</h2>
             <p className="mt-2">
-              If this website starts using other tools, such as visitor
-              statistics, this page will be updated.
+              If this website starts using other tools, this page will be
+              updated.
             </p>
           </section>
         </div>
