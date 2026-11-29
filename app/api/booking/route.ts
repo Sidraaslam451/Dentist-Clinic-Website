@@ -1,10 +1,78 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { SITE_URL } from "@/app/lib/site";
+
+const MAX_BODY_CHARS = 5000;
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_REQUESTS = 5;
+
+// Bunyadi limit. Serverless par har instance ki apni yaadasht hoti hai,
+// is liye ye poori hifazat nahi, sirf ek pehli deewar hai.
+const hits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+
+  if (hits.size > 500) {
+    for (const [key, times] of hits) {
+      if (times.every((t) => now - t >= WINDOW_MS)) hits.delete(key);
+    }
+  }
+  return recent.length > MAX_REQUESTS;
+}
+
+function allowedOrigins(): string[] {
+  const origins = [new URL(SITE_URL).origin];
+  if (process.env.VERCEL_URL) origins.push(`https://${process.env.VERCEL_URL}`);
+  return origins;
+}
+
+function clean(value: unknown, maxLength: number): string {
+  return String(value ?? "")
+    .replace(/[\r\n\t]+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
 
 export async function POST(request: Request) {
+  // 1. Sirf apni site se aaya hua form
+  const origin = request.headers.get("origin");
+  if (!origin || !allowedOrigins().includes(origin)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  // 2. Sirf JSON
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
+    return NextResponse.json({ error: "Unsupported media type" }, { status: 415 });
+  }
+
+  // 3. Rate limit
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": "600" } }
+    );
+  }
+
+  // 4. Size aur JSON ki jaanch
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_CHARS) {
+    return NextResponse.json({ error: "Request too large" }, { status: 413 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      throw new Error("Not an object");
+    }
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
@@ -14,20 +82,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const name = String(body.name ?? "").trim();
-  const phone = String(body.phone ?? "").trim();
-  const treatment = String(body.treatment ?? "").trim();
-  const date = String(body.date ?? "").trim();
-  const message = String(body.message ?? "").trim();
+  // Har field khud chuni hai, poora body kabhi nahi li
+  const name = clean(body.name, 80);
+  const phone = clean(body.phone, 20);
+  const treatment = clean(body.treatment, 100);
+  const date = clean(body.date, 30);
+  const message = String(body.message ?? "").trim().slice(0, 500);
 
-  if (name.length < 2 || name.length > 80) {
+  if (name.length < 2) {
     return NextResponse.json({ error: "Please enter your name" }, { status: 400 });
   }
   if (!/^[0-9+\-\s]{7,20}$/.test(phone)) {
-    return NextResponse.json({ error: "Please enter a valid phone number" }, { status: 400 });
-  }
-  if (treatment.length > 100 || date.length > 30 || message.length > 500) {
-    return NextResponse.json({ error: "Invalid details" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Please enter a valid phone number" },
+      { status: 400 }
+    );
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -54,7 +123,8 @@ export async function POST(request: Request) {
   });
 
   if (error) {
-    console.error("Resend error:", error);
+    // Mareez ki maloomat log mein nahi, sirf error ka naam
+    console.error("Resend error:", error.name);
     return NextResponse.json({ error: "Could not send" }, { status: 500 });
   }
 

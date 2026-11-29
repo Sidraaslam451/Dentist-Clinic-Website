@@ -117,9 +117,10 @@ export default async function Home() {
   const name = doctor?.name ?? DOCTOR_NAME;
   const degrees = doctor?.degrees ?? "BDS, RDS";
   const whatsappNumber = settings?.whatsapp?.replace(/\D/g, "");
-  const portrait = doctor?.photo
+  const portrait = doctor?.photo?.asset
     ? urlFor(doctor.photo).width(900).height(1125).url()
     : null;
+
   return (
     <div className="min-h-screen bg-paper pb-20 text-fg md:pb-0">
       <JsonLd
@@ -131,6 +132,7 @@ export default async function Home() {
         mapLink={settings?.mapLink}
         instagram={settings?.instagram}
       />
+
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
@@ -156,10 +158,10 @@ export default async function Home() {
 
       {/* Hero */}
       <section id="top" className="relative overflow-hidden bg-ink text-white">
-        <div className="relative mx-auto grid min-h-[85vh] max-w-5xl items-end md:min-h-0 md:grid-cols-2 md:items-center md:gap-12">
-          {/* Video: phone par poori screen, computer par vertical frame */}
+        <div className="relative mx-auto flex min-h-[85vh] max-w-5xl items-end md:grid md:min-h-0 md:grid-cols-2 md:items-center md:gap-12">
+          {/* Video: phone par poori screen, bade screen par vertical frame */}
           <div
-            className="absolute inset-0 bg-cover bg-center md:static md:order-2 md:my-12 md:aspect-[9/16] md:w-72 md:max-w-full md:justify-self-center md:overflow-hidden md:rounded-3xl"
+            className="absolute inset-0 bg-cover bg-center md:static md:order-2 md:my-12 md:aspect-9/16 md:w-72 md:max-w-full md:justify-self-center md:overflow-hidden md:rounded-3xl"
             style={{ backgroundImage: "url(/hero/hero-poster.jpg)" }}
           >
             <video
@@ -178,7 +180,7 @@ export default async function Home() {
           {/* Phone par text padhne ke liye gehra parda */}
           <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/50 to-ink/20 md:hidden" />
 
-          <div className="relative px-6 pb-16 pt-32 md:py-24">
+          <div className="relative w-full px-6 pb-16 pt-32 md:py-24">
             <p className="hero-in text-sm uppercase tracking-widest text-white/80">
               Dentist · {degrees}
             </p>
@@ -208,7 +210,7 @@ export default async function Home() {
               {settings?.phone && (
                 <a
                   href={`tel:${settings.phone}`}
-                  className="rounded-full border-2 border-white px-7 py-3.5 font-semibold transition hover:bg-surface/10"
+                  className="rounded-full border-2 border-white px-7 py-3.5 font-semibold transition hover:bg-white/10"
                 >
                   Call now
                 </a>
@@ -217,6 +219,16 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* Trust strip */}
+      <section className="border-b border-line bg-brand-soft px-6 py-5">
+        <ul className="mx-auto grid max-w-5xl gap-3 text-center text-sm font-medium text-fg sm:grid-cols-2 md:grid-cols-4">
+          {trustItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
       {/* About */}
       <section id="about" className="px-6 py-20">
         <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2">
@@ -278,7 +290,7 @@ export default async function Home() {
                   href={`/services/${service.slug}`}
                   className="group block overflow-hidden rounded-2xl border border-line bg-paper transition hover:-translate-y-1 hover:shadow-lg"
                 >
-                  {service.image && (
+                  {service.image?.asset && (
                     <div className="overflow-hidden">
                       <Image
                         src={urlFor(service.image).width(800).height(500).url()}
@@ -346,7 +358,7 @@ export default async function Home() {
               {gallery.map((item) => (
                 <Reveal key={item._id}>
                   <div className="grid grid-cols-2 gap-2">
-                    {item.beforeImage && (
+                    {item.beforeImage?.asset && (
                       <figure>
                         <Image
                           src={urlFor(item.beforeImage)
@@ -363,7 +375,7 @@ export default async function Home() {
                         </figcaption>
                       </figure>
                     )}
-                    {item.afterImage && (
+                    {item.afterImage?.asset && (
                       <figure>
                         <Image
                           src={urlFor(item.afterImage)
