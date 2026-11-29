@@ -37,6 +37,26 @@ function clean(value: unknown, maxLength: number): string {
     .slice(0, maxLength);
 }
 
+async function verifyTurnstile(
+  token: string,
+  secret: string,
+  ip: string
+): Promise<boolean> {
+  const params = new URLSearchParams({ secret, response: token });
+  if (ip !== "unknown") params.set("remoteip", ip);
+
+  const response = await fetch(
+    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    {
+      method: "POST",
+      body: params,
+      signal: AbortSignal.timeout(5000),
+    }
+  );
+  const result = (await response.json()) as { success?: boolean };
+  return result.success === true;
+}
+
 export async function POST(request: Request) {
   // 1. Sirf apni site se aaya hua form
   const origin = request.headers.get("origin");
@@ -80,6 +100,38 @@ export async function POST(request: Request) {
   // Honeypot: insaan ko ye field nazar nahi aata, bots bhar dete hain
   if (typeof body.website === "string" && body.website.length > 0) {
     return NextResponse.json({ ok: true });
+  }
+
+  // 5. Cloudflare Turnstile ki jaanch
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (!turnstileSecret) {
+    console.error("Turnstile is not configured");
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
+  }
+
+  const token =
+    typeof body.turnstileToken === "string" ? body.turnstileToken : "";
+  if (!token || token.length > 2048) {
+    return NextResponse.json(
+      { error: "Please complete the security check" },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const human = await verifyTurnstile(token, turnstileSecret, ip);
+    if (!human) {
+      return NextResponse.json(
+        { error: "Security check failed. Please try again." },
+        { status: 400 }
+      );
+    }
+  } catch (error) {
+    console.error("Turnstile verification error:", (error as Error).name);
+    return NextResponse.json(
+      { error: "Verification is unavailable. Please try again." },
+      { status: 503 }
+    );
   }
 
   // Har field khud chuni hai, poora body kabhi nahi li
