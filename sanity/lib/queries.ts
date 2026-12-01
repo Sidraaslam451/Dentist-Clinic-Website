@@ -31,3 +31,10 @@ export const SERVICE_QUERY = `*[_type == "service" && slug.current == $slug][0]{
 export const SERVICE_SITEMAP_QUERY = `*[_type == "service" && defined(slug.current)]{
   "slug": slug.current, _updatedAt
 }`;
+export const HOMEPAGE_QUERY = `*[_type == "homepage"][0]{
+  heroSubheading,
+  treatmentsIntro,
+  trustItems,
+  steps[]{title, text},
+  faqs[]{question, answer}
+}`;

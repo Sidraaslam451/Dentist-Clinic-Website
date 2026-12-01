@@ -20,9 +20,14 @@ export default defineConfig({
   // Add and edit the content schema in the './sanity/schemaTypes' folder
   schema,
   document: {
-    // Clinic Settings sirf ek hi honi chahiye, is liye "New" menu se hata di
+    // Ye 4 type "New" menu se hata di: do ek hi rehte hain, do abhi use mein nahi
     newDocumentOptions: (prev) =>
-      prev.filter((item) => item.templateId !== 'siteSettings'),
+      prev.filter(
+        (item) =>
+          !['siteSettings', 'homepage', 'post', 'review'].includes(
+            item.templateId ?? ''
+          )
+      ),
   },
   plugins: [
     structureTool({structure}),

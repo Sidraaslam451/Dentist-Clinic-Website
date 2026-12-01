@@ -5,6 +5,7 @@ import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import {
   GALLERY_QUERY,
+  HOMEPAGE_QUERY,
   MAIN_DOCTOR_QUERY,
   SERVICES_QUERY,
   SETTINGS_QUERY,
@@ -60,6 +61,17 @@ type GalleryItem = {
   afterImage?: SanityImage;
 };
 
+type Step = { title: string; text: string };
+type Faq = { question: string; answer: string };
+
+type HomepageContent = {
+  heroSubheading?: string;
+  treatmentsIntro?: string;
+  trustItems?: string[];
+  steps?: { title?: string; text?: string }[];
+  faqs?: { question?: string; answer?: string }[];
+} | null;
+
 const options = { next: { revalidate: 60 } };
 
 export const metadata: Metadata = {
@@ -68,14 +80,20 @@ export const metadata: Metadata = {
 
 const DOCTOR_NAME = "Dr. Bilal Siddiqui";
 
-const trustItems = [
+// Ye purana matan hai. Jab tak dashboard (Homepage Text) khali ho, yahi dikhta hai.
+const defaultHeroText =
+  "Calm, careful dental care for families and teenagers in North Nazimabad, Karachi.";
+
+const defaultTreatmentsIntro = "Straightforward dental care, explained clearly.";
+
+const defaultTrustItems = [
   "BDS, RDS",
   "Checkups supported by digital X-ray",
   "No consultation fee for a complete checkup",
   "Care for families and teenagers",
 ];
 
-const steps = [
+const defaultSteps: Step[] = [
   {
     title: "Book a visit",
     text: "Send a request here, or call or WhatsApp. We will confirm a time that suits you.",
@@ -90,29 +108,33 @@ const steps = [
   },
 ];
 
-const faqs = [
+const defaultFaqs: Faq[] = [
   {
-    q: "Is there a fee for the first checkup?",
-    a: "There is no consultation fee for a complete dental checkup.",
+    question: "Is there a fee for the first checkup?",
+    answer: "There is no consultation fee for a complete dental checkup.",
   },
   {
-    q: "Which treatments do you offer?",
-    a: "Complete dental checkups, scaling and polishing, teeth whitening, fillings and extractions. If you need something beyond this, I will tell you honestly and guide you to the right specialist.",
+    question: "Which treatments do you offer?",
+    answer:
+      "Complete dental checkups, scaling and polishing, teeth whitening, fillings and extractions. If you need something beyond this, I will tell you honestly and guide you to the right specialist.",
   },
   {
-    q: "Do I need an appointment?",
-    a: "Please send a request or call before you come, so that we can keep a time ready for you.",
+    question: "Do I need an appointment?",
+    answer:
+      "Please send a request or call before you come, so that we can keep a time ready for you.",
   },
 ];
 
 export default async function Home() {
-  const [settings, services, doctor, team, gallery] = await Promise.all([
-    client.fetch<Settings>(SETTINGS_QUERY, {}, options),
-    client.fetch<Service[]>(SERVICES_QUERY, {}, options),
-    client.fetch<Doctor>(MAIN_DOCTOR_QUERY, {}, options),
-    client.fetch<TeamMember[]>(TEAM_QUERY, {}, options),
-    client.fetch<GalleryItem[]>(GALLERY_QUERY, {}, options),
-  ]);
+  const [settings, services, doctor, team, gallery, homepage] =
+    await Promise.all([
+      client.fetch<Settings>(SETTINGS_QUERY, {}, options),
+      client.fetch<Service[]>(SERVICES_QUERY, {}, options),
+      client.fetch<Doctor>(MAIN_DOCTOR_QUERY, {}, options),
+      client.fetch<TeamMember[]>(TEAM_QUERY, {}, options),
+      client.fetch<GalleryItem[]>(GALLERY_QUERY, {}, options),
+      client.fetch<HomepageContent>(HOMEPAGE_QUERY, {}, options),
+    ]);
 
   const name = doctor?.name ?? DOCTOR_NAME;
   const degrees = doctor?.degrees ?? "BDS, RDS";
@@ -120,6 +142,27 @@ export default async function Home() {
   const portrait = doctor?.photo?.asset
     ? urlFor(doctor.photo).width(900).height(1125).url()
     : null;
+
+  // Dashboard ka matan, aur khali ho to purana matan
+  const heroText = homepage?.heroSubheading?.trim() || defaultHeroText;
+  const treatmentsIntro =
+    homepage?.treatmentsIntro?.trim() || defaultTreatmentsIntro;
+
+  const editableTrust = (homepage?.trustItems ?? []).filter(
+    (item) => item && item.trim()
+  );
+  const trustItems =
+    editableTrust.length > 0 ? editableTrust : defaultTrustItems;
+
+  const editableSteps = (homepage?.steps ?? []).filter((step): step is Step =>
+    Boolean(step?.title && step?.text)
+  );
+  const steps = editableSteps.length > 0 ? editableSteps : defaultSteps;
+
+  const editableFaqs = (homepage?.faqs ?? []).filter((faq): faq is Faq =>
+    Boolean(faq?.question && faq?.answer)
+  );
+  const faqs = editableFaqs.length > 0 ? editableFaqs : defaultFaqs;
 
   return (
     <div className="min-h-screen bg-paper pb-20 text-fg md:pb-0">
@@ -194,8 +237,7 @@ export default async function Home() {
               className="hero-in mt-5 max-w-xl text-lg text-white/90 md:text-xl"
               style={{ animationDelay: "240ms" }}
             >
-              Calm, careful dental care for families and teenagers in North
-              Nazimabad, Karachi.
+              {heroText}
             </p>
             <div
               className="hero-in mt-8 flex flex-wrap gap-4"
@@ -280,7 +322,7 @@ export default async function Home() {
           <Reveal>
             <h2 className="text-3xl font-semibold md:text-4xl">Treatments</h2>
             <p className="mt-3 max-w-xl text-lg text-muted">
-              Straightforward dental care, explained clearly.
+              {treatmentsIntro}
             </p>
           </Reveal>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -438,13 +480,15 @@ export default async function Home() {
           <div className="mt-8 space-y-3">
             {faqs.map((faq) => (
               <details
-                key={faq.q}
+                key={faq.question}
                 className="rounded-xl border border-line bg-paper p-5"
               >
                 <summary className="cursor-pointer font-semibold">
-                  {faq.q}
+                  {faq.question}
                 </summary>
-                <p className="mt-3 leading-relaxed text-muted">{faq.a}</p>
+                <p className="mt-3 whitespace-pre-line leading-relaxed text-muted">
+                  {faq.answer}
+                </p>
               </details>
             ))}
           </div>
