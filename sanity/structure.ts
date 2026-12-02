@@ -1,7 +1,6 @@
 import type {StructureResolver} from 'sanity/structure'
 
 const singletonTypes = ['siteSettings', 'homepage']
-const hiddenTypes = ['post', 'review']
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -18,8 +17,7 @@ export const structure: StructureResolver = (S) =>
         .id('homepage')
         .child(S.document().schemaType('homepage').documentId('homepage')),
       S.divider(),
-      ...S.documentTypeListItems().filter((item) => {
-        const id = item.getId() as string
-        return !singletonTypes.includes(id) && !hiddenTypes.includes(id)
-      }),
+      ...S.documentTypeListItems().filter(
+        (item) => !singletonTypes.includes(item.getId() as string)
+      ),
     ])

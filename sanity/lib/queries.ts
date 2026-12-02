@@ -38,3 +38,30 @@ export const HOMEPAGE_QUERY = `*[_type == "homepage"][0]{
   steps[]{title, text},
   faqs[]{question, answer}
 }`;
+export const POSTS_QUERY = `*[_type == "post" && defined(slug.current)]
+  | order(publishedAt desc, _createdAt desc){
+  _id, title, "slug": slug.current, excerpt, publishedAt, mainImage
+}`;
+
+export const LATEST_POSTS_QUERY = `*[_type == "post" && defined(slug.current)]
+  | order(publishedAt desc, _createdAt desc)[0...3]{
+  _id, title, "slug": slug.current, excerpt, publishedAt, mainImage
+}`;
+
+export const POST_QUERY = `*[_type == "post" && slug.current == $slug][0]{
+  title, excerpt, body, publishedAt, _updatedAt, mainImage,
+  seoTitle, seoDescription
+}`;
+
+export const POST_SLUGS_QUERY = `*[_type == "post" && defined(slug.current)]{
+  "slug": slug.current
+}`;
+
+export const POST_SITEMAP_QUERY = `*[_type == "post" && defined(slug.current)]{
+  "slug": slug.current, _updatedAt
+}`;
+
+export const REVIEWS_QUERY = `*[_type == "review" && featured == true && consent == true]
+  | order(_createdAt desc)[0...6]{
+  _id, patientName, text, treatment
+}`;

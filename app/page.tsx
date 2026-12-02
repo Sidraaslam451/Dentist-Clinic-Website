@@ -18,6 +18,8 @@ import type { Metadata } from "next";
 import JsonLd from "@/app/components/JsonLd";
 import { SITE_URL } from "@/app/lib/site";
 import ThemeToggle from "@/app/components/ThemeToggle";
+import ReviewsSection from "@/app/components/ReviewsSection";
+import LatestPosts from "@/app/components/LatestPosts";
 
 type SanityImage = { asset?: { _ref: string } };
 
@@ -84,7 +86,8 @@ const DOCTOR_NAME = "Dr. Bilal Siddiqui";
 const defaultHeroText =
   "Calm, careful dental care for families and teenagers in North Nazimabad, Karachi.";
 
-const defaultTreatmentsIntro = "Straightforward dental care, explained clearly.";
+const defaultTreatmentsIntro =
+  "Straightforward dental care, explained clearly.";
 
 const defaultTrustItems = [
   "BDS, RDS",
@@ -149,18 +152,18 @@ export default async function Home() {
     homepage?.treatmentsIntro?.trim() || defaultTreatmentsIntro;
 
   const editableTrust = (homepage?.trustItems ?? []).filter(
-    (item) => item && item.trim()
+    (item) => item && item.trim(),
   );
   const trustItems =
     editableTrust.length > 0 ? editableTrust : defaultTrustItems;
 
   const editableSteps = (homepage?.steps ?? []).filter((step): step is Step =>
-    Boolean(step?.title && step?.text)
+    Boolean(step?.title && step?.text),
   );
   const steps = editableSteps.length > 0 ? editableSteps : defaultSteps;
 
   const editableFaqs = (homepage?.faqs ?? []).filter((faq): faq is Faq =>
-    Boolean(faq?.question && faq?.answer)
+    Boolean(faq?.question && faq?.answer),
   );
   const faqs = editableFaqs.length > 0 ? editableFaqs : defaultFaqs;
 
@@ -469,6 +472,8 @@ export default async function Home() {
         </section>
       )}
 
+      <ReviewsSection />
+
       {/* FAQ */}
       <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-3xl">
@@ -495,6 +500,7 @@ export default async function Home() {
         </div>
       </section>
 
+      <LatestPosts />
       {/* Contact */}
       <section id="contact" className="bg-ink px-6 py-20 text-white">
         <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2">
@@ -559,6 +565,11 @@ export default async function Home() {
         <p className="mt-1">
           <Link href="/privacy" className="underline">
             Privacy policy
+          </Link>
+        </p>
+        <p className="mt-1">
+          <Link href="/blog" className="underline">
+            Articles
           </Link>
         </p>
         {settings?.instagram && (
