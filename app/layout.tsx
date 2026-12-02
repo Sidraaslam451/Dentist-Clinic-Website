@@ -36,15 +36,14 @@ export const metadata: Metadata = {
     : {}),
 };
 
+// Page dikhne se pehle theme lagati hai. Default dark hai, jab tak koi light na chune.
 const themeScript = `
 (function () {
+  var theme = "dark";
   try {
-    if (localStorage.getItem("theme") !== "light") {
-      document.documentElement.classList.add("dark");
-    }
-  } catch (e) {
-    document.documentElement.classList.add("dark");
-  }
+    if (localStorage.getItem("theme") === "light") theme = "light";
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", theme);
 })();
 `;
 

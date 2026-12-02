@@ -12,7 +12,7 @@
 }
 
 /* Dark mode */
-.dark {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --paper: color-mix(in srgb, #1f5fa8 24%, black);
   --surface: color-mix(in srgb, #1f5fa8 36%, black);
@@ -54,10 +54,10 @@ body {
 .theme-icon-moon {
   display: block;
 }
-.dark .theme-icon-sun {
+:root[data-theme="dark"] .theme-icon-sun {
   display: block;
 }
-.dark .theme-icon-moon {
+:root[data-theme="dark"] .theme-icon-moon {
   display: none;
 }
 

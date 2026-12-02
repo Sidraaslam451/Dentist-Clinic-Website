@@ -1,12 +1,28 @@
 "use client";
 
+import { useEffect } from "react";
+
 export default function ThemeToggle() {
-  function toggle() {
-    const isDark = document.documentElement.classList.toggle("dark");
+  useEffect(() => {
+    let theme = "dark";
     try {
-      localStorage.setItem("theme", isDark ? "dark" : "light");
+      if (localStorage.getItem("theme") === "light") theme = "light";
     } catch {
-      // private browsing mein save nahi hoga, koi masla nahi
+      // private browsing mein save nahi hota, koi masla nahi
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+  }, []);
+
+  function toggle() {
+    const next =
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "light"
+        : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // private browsing mein save nahi hota, koi masla nahi
     }
   }
 
