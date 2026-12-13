@@ -32,7 +32,7 @@ export default async function ReviewsSection() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {reviews.map((review, index) => (
             <Reveal key={review._id} delay={index * 80}>
-              <figure className="h-full rounded-2xl border border-line bg-surface p-7">
+              <figure className="glass-card h-full p-7">
                 <blockquote className="leading-relaxed">
                   {review.text}
                 </blockquote>

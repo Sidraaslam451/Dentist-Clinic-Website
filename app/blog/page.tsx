@@ -60,7 +60,7 @@ export default async function BlogPage() {
               <Link
                 key={post._id}
                 href={`/blog/${post.slug}`}
-                className="group block overflow-hidden rounded-2xl border border-line bg-surface transition hover:-translate-y-1 hover:shadow-lg"
+                className="glass-card group block overflow-hidden"
               >
                 {post.mainImage?.asset && (
                   <Image

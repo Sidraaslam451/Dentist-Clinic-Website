@@ -168,7 +168,7 @@ export default async function Home() {
   const faqs = editableFaqs.length > 0 ? editableFaqs : defaultFaqs;
 
   return (
-    <div className="min-h-screen bg-paper pb-20 text-fg md:pb-0">
+    <div className="min-h-screen pb-20 text-fg md:pb-0">
       <JsonLd
         name={name}
         siteUrl={SITE_URL}
@@ -180,7 +180,7 @@ export default async function Home() {
       />
 
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
+      <header className="glass-bar sticky top-0 z-40">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
           <a href="#top" className="text-lg font-semibold text-accent">
             {name}
@@ -203,11 +203,11 @@ export default async function Home() {
       </header>
 
       {/* Hero */}
-      <section id="top" className="relative overflow-hidden bg-ink text-white">
+      <section id="top" className="hero-grid relative overflow-hidden bg-ink text-white">
         <div className="relative mx-auto flex min-h-[85vh] max-w-5xl items-end md:grid md:min-h-0 md:grid-cols-2 md:items-center md:gap-12">
           {/* Video: phone par poori screen, bade screen par vertical frame */}
           <div
-            className="absolute inset-0 bg-cover bg-center md:static md:order-2 md:my-12 md:aspect-9/16 md:w-72 md:max-w-full md:justify-self-center md:overflow-hidden md:rounded-3xl"
+            className="absolute inset-0 bg-cover bg-center md:static md:order-2 md:my-12 md:aspect-9/16 md:w-72 md:max-w-full md:justify-self-center md:overflow-hidden md:rounded-3xl hero-frame"
             style={{ backgroundImage: "url(/hero/hero-poster.jpg)" }}
           >
             <video
@@ -266,10 +266,10 @@ export default async function Home() {
       </section>
 
       {/* Trust strip */}
-      <section className="border-b border-line bg-brand-soft px-6 py-5">
+      <section className="px-6 py-6">
         <ul className="mx-auto grid max-w-5xl gap-3 text-center text-sm font-medium text-fg sm:grid-cols-2 md:grid-cols-4">
           {trustItems.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} className="glass rounded-full px-4 py-2">{item}</li>
           ))}
         </ul>
       </section>
@@ -320,7 +320,7 @@ export default async function Home() {
       </section>
 
       {/* Treatments */}
-      <section id="treatments" className="bg-surface px-6 py-20">
+      <section id="treatments" className="bg-surface/35 px-6 py-20">
         <div className="mx-auto max-w-5xl">
           <Reveal>
             <h2 className="text-3xl font-semibold md:text-4xl">Treatments</h2>
@@ -333,7 +333,8 @@ export default async function Home() {
               <Reveal key={service._id} delay={index * 80}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="group block overflow-hidden rounded-2xl border border-line bg-paper transition hover:-translate-y-1 hover:shadow-lg"
+                  className="glass-card group block overflow-hidden
+"
                 >
                   {service.image?.asset && (
                     <div className="overflow-hidden">
@@ -373,7 +374,7 @@ export default async function Home() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {steps.map((step, index) => (
               <Reveal key={step.title} delay={index * 100}>
-                <div className="h-full rounded-2xl border border-line bg-surface p-7">
+                <div className="glass-card h-full p-7">
                   <span className="text-sm font-semibold text-accent">
                     0{index + 1}
                   </span>
@@ -388,7 +389,7 @@ export default async function Home() {
 
       {/* Before / after */}
       {gallery.length > 0 && (
-        <section id="gallery" className="bg-surface px-6 py-20">
+        <section id="gallery" className="bg-surface/35 px-6 py-20">
           <div className="mx-auto max-w-5xl">
             <Reveal>
               <h2 className="text-3xl font-semibold md:text-4xl">
@@ -459,7 +460,7 @@ export default async function Home() {
               {team.map((member) => (
                 <li
                   key={member._id}
-                  className="rounded-full border border-line bg-surface px-5 py-2 text-sm"
+                  className="glass rounded-full px-5 py-2 text-sm"
                 >
                   {member.name}
                   {member.degrees && (
@@ -475,7 +476,7 @@ export default async function Home() {
       <ReviewsSection />
 
       {/* FAQ */}
-      <section className="bg-surface px-6 py-20">
+      <section className="bg-surface/35 px-6 py-20">
         <div className="mx-auto max-w-3xl">
           <Reveal>
             <h2 className="text-3xl font-semibold md:text-4xl">
@@ -486,7 +487,7 @@ export default async function Home() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="rounded-xl border border-line bg-paper p-5"
+                className="glass rounded-xl p-5"
               >
                 <summary className="cursor-pointer font-semibold">
                   {faq.question}

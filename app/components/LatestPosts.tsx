@@ -40,7 +40,7 @@ export default async function LatestPosts() {
             <Reveal key={post._id} delay={index * 80}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="group block h-full overflow-hidden rounded-2xl border border-line bg-surface transition hover:-translate-y-1 hover:shadow-lg"
+                className="glass-card group block h-full overflow-hidden"
               >
                 {post.mainImage?.asset && (
                   <Image
